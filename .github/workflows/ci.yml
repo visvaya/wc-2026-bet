@@ -122,6 +122,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           title="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .title)"
-          .github/scripts/check-pr-title.sh "$title"
+          .github/scripts/check-pr-title.sh "$title" "$PR_AUTHOR"
