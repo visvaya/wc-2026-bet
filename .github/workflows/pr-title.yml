@@ -35,4 +35,5 @@ jobs:
         env:
           # Passed through env, never interpolated into the script.
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: .github/scripts/check-pr-title.sh "$PR_TITLE"
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: .github/scripts/check-pr-title.sh "$PR_TITLE" "$PR_AUTHOR"
